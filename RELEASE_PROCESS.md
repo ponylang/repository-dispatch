@@ -15,7 +15,7 @@ For the first release, check that the versioned image is public. Pull it from a 
 
 If an upload fails, rerun the publish job before the announcement. If the announcement fails, rerun that job. If the uploads succeed but no announcement starts, check for the remote tag with `git ls-remote --tags origin refs/tags/announce-0.1.0`. If the tag exists, check the Actions run history before you proceed. Only if the tag is missing, run `git fetch origin --tags` and inspect `git log 0.1.0..origin/main`. Tag the commit that resets `runs.image` to `Dockerfile` in `action.yml` with `announce-0.1.0` and push that tag.
 
-After the first release, change `@main` in the README example to the published numeric tag. The release bot updates numeric tags on later releases.
+Check that the release bot updated the Docker image tag in the README example to the new version.
 
 ## Nightly images
 

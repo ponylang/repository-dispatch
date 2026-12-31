@@ -1,13 +1,13 @@
 # Repository dispatch
 
-Send a `repository_dispatch` event to a repository on GitHub.com. Use this action on a Linux runner with Docker.
+Send a `repository_dispatch` event to a repository on GitHub.com. Use this action on a Linux x86-64 runner with Docker.
 
 ## Example
 
 This step sends the current commit ID to another repository. Replace `my-org/downstream` with the target repository. Store a token with **Contents: write** access to that repository in the `DISPATCH_TOKEN` secret.
 
 ```yaml
-- uses: ponylang/repository-dispatch@main
+- uses: docker://ghcr.io/ponylang/repository-dispatch:0.1.0
   with:
     token: ${{ secrets.DISPATCH_TOKEN }}
     repository: my-org/downstream
@@ -25,14 +25,16 @@ on:
 
 ## Inputs
 
-| Input | Value | Default |
+When you use the Docker image directly, supply all four inputs under `with`. The defaults in the table apply only when GitHub loads `action.yml`.
+
+| Input | Value | Default in `action.yml` |
 | --- | --- | --- |
 | `token` | GitHub token with permission to send the event | `github.token` |
 | `repository` | Target in `owner/repo` format | `github.repository` |
 | `event-type` | Event name, up to 100 characters | Required |
 | `client-payload` | JSON object with up to 10 top-level properties | `{}` |
 
-For the current repository, give the job `contents: write` permission to use the default token. Keep secrets out of the payload. GitHub requires a payload smaller than 64 KB.
+To send an event to the current repository, set `repository` to `${{ github.repository }}` and `token` to `${{ github.token }}`. Give the job `contents: write` permission. Use `'{}'` for an empty payload. Keep secrets out of the payload. GitHub requires a payload smaller than 64 KB.
 
 The action succeeds when GitHub accepts the event. It has no outputs. It does not wait for a workflow to run. If the connection fails, check for delivery before you retry. A second dispatch can start duplicate jobs.
 
