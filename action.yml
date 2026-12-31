@@ -1,18 +1,18 @@
-name: Repository Dispatch
 description: Send a repository_dispatch event to a GitHub repository
 inputs:
-  token:
-    description: GitHub token with write access to the target repository's contents
-    default: ${{ github.token }}
-  repository:
-    description: Target repository in owner/repo format
-    default: ${{ github.repository }}
+  client-payload:
+    default: '{}'
+    description: JSON object to include with the event
   event-type:
     description: Event name for repository_dispatch listeners
     required: true
-  client-payload:
-    description: JSON object to include with the event
-    default: '{}'
+  repository:
+    default: ${{ github.repository }}
+    description: Target repository in owner/repo format
+  token:
+    default: ${{ github.token }}
+    description: GitHub token with write access to the target repository's contents
+name: Repository Dispatch
 runs:
+  image: docker://ghcr.io/ponylang/repository-dispatch:0.1.0
   using: docker
-  image: Dockerfile
